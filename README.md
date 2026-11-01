@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 墨と即興 — Ink × Jazz Installation
 
-## Getting Started
+墨絵 × ジャズのミニマルなインタラクティブ・インスタレーション。
+体験者の「気配」とジャズの「即興」が 1 対 1 で対話する、動く一枚の和紙です。
 
-First, run the development server:
+- 静かにしているほど、ジャズは本来の速さで響き、潤いのある黒い線がにじみながら描かれる。
+- 動くと、テンポが落ちて音が遠のき、線はかすれて擦り切れるか、その場でボケて消えていく。
+- 描かれた線は数分かけて和紙の奥へ吸い込まれるように消える。
+
+## 使い方
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. 好きなジャズ音源を `public/audio/jazz.mp3` に置く（無ければ無音で描画のみ）。
+2. 画面のどこかを一度クリック・タップすると音が始まる（ブラウザの自動再生制限のため）。
+3. あとはマウスを止めて、静けさに耳を澄ます。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 構成
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| パス | 内容 |
+| --- | --- |
+| `src/components/InkJazzInstallation.tsx` | 本体（単一ファイル）。他の Next.js App Router プロジェクトにそのまま持ち込める |
+| `src/components/InkJazzInstallation.test.ts` | 気配スコア・筆の動力学・音のマッピング・余白制御の単体テスト |
+| `docs/DESIGN.md` | 設計メモ（信号の流れ、筆のモデル、消失の実装） |
 
-## Learn More
+依存パッケージは `p5`（v2）と `tone`（v15）の 2 つです。
 
-To learn more about Next.js, take a look at the following resources:
+## 調整
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+主なパラメータはコンポーネント冒頭の定数にまとめています。
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `PRESENCE`: 気配の感度と、静けさが戻る速さ
+- `FADE`: 線が消えるまでの時間
+- `COVERAGE`: 余白を保つための被覆率の上限
+- `audioParams()`: 揺らぎ時の再生速度・音量・こもり具合
 
-## Deploy on Vercel
+気配をカメラなど別のセンサーに替える場合は、正規化した移動量を `addMotion()` に渡すだけです。
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 検証
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm test             # 単体テスト
+npm run typecheck
+npm run lint
+npm run build
+```

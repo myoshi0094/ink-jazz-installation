@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 音源は各自で配置（著作物をリポジトリに含めない）
+/public/audio/*.mp3

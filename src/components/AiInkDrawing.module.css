@@ -1,0 +1,732 @@
+.root {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  background: #ebe6db;
+  color: #24201c;
+  font: 13px/1.6 "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+
+.panel {
+  width: 320px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgba(250, 247, 240, 0.9);
+  border-right: 1px solid rgba(40, 34, 28, 0.12);
+}
+
+.panel h1 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: 0.15em;
+}
+
+.lead {
+  margin: 6px 0 0;
+  color: #6b6258;
+  font-size: 12px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: #8a7f72;
+}
+
+.form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid rgba(40, 34, 28, 0.22);
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.examples button {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.aspects {
+  display: flex;
+  gap: 6px;
+}
+
+.aspects label {
+  flex: 1;
+  padding: 6px 0;
+  border: 1px solid rgba(40, 34, 28, 0.22);
+  border-radius: 6px;
+  text-align: center;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.aspects input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.aspects .selected {
+  background: #24201c;
+  border-color: #24201c;
+  color: #faf7f0;
+}
+
+.panel button {
+  padding: 6px 8px;
+  border: 1px solid rgba(40, 34, 28, 0.22);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.6);
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.panel button:hover:not(:disabled) {
+  background: #fff;
+}
+
+.panel button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.panel .primary {
+  margin-top: 8px;
+  padding: 10px;
+  background: #24201c;
+  border-color: #24201c;
+  color: #faf7f0;
+  font-size: 14px;
+  letter-spacing: 0.3em;
+}
+
+.panel .primary:hover:not(:disabled) {
+  background: #000;
+}
+
+.error {
+  margin: 0;
+  padding: 8px 10px;
+  border-left: 3px solid #a33a2a;
+  background: rgba(163, 58, 42, 0.08);
+  color: #7a2a1e;
+  font-size: 12px;
+}
+
+.result h2 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 0.1em;
+}
+
+.result p {
+  margin: 6px 0 0;
+}
+
+.meta {
+  color: #8a7f72;
+  font-size: 12px;
+}
+
+.progress {
+  height: 2px;
+  margin-top: 10px;
+  background: rgba(40, 34, 28, 0.12);
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: #24201c;
+  transition: width 0.12s linear;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.panel .linkButton {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #6b6258;
+  text-decoration: underline;
+}
+
+.footer nav {
+  display: flex;
+  gap: 16px;
+}
+
+.footer a {
+  color: #6b6258;
+}
+
+.stageWrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 32px;
+  min-width: 0;
+}
+
+.stage {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  background: #fff;
+  box-shadow: 0 10px 40px rgba(40, 34, 28, 0.18);
+}
+
+/* 縦長でも画面に収まるよう、高さ基準でも制限する */
+@supports (width: min(1px, 1px)) {
+  .stage {
+    /* 下の操作の帯（約 50px）の分も空けておく */
+    width: min(100%, calc((100vh - 64px - 64px) * var(--ratio, 1.5)));
+  }
+}
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.paper {
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.stage[data-empty] .paper {
+  background: #f6f2e8;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8a7f72;
+  letter-spacing: 0.3em;
+  animation: breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.select {
+  width: 100%;
+  padding: 7px 8px;
+  border: 1px solid rgba(40, 34, 28, 0.22);
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+}
+
+.hint {
+  margin: 0;
+  color: #9a9086;
+  font-size: 11px;
+}
+
+/* 筆の種類（5 本）とおまかせを 2 列に並べる */
+.brushes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.panel .brushes button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 7px 10px;
+  text-align: left;
+}
+
+.panel .brushes .brushOn,
+.panel .brushes .brushOn:hover {
+  background: #24201c;
+  border-color: #24201c;
+  color: #faf7f0;
+}
+
+.brushName {
+  font-size: 14px;
+  letter-spacing: 0.1em;
+}
+
+.brushReading {
+  font-size: 10px;
+  opacity: 0.65;
+}
+
+.exportBlock {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(40, 34, 28, 0.14);
+}
+
+.exportTitle {
+  display: block;
+  margin-bottom: 6px;
+  color: #8a7f72;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+}
+
+.exportButtons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.panel .exportButtons button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 8px 4px;
+  font-size: 13px;
+}
+
+.exportButtons small {
+  font-size: 10px;
+  opacity: 0.6;
+}
+
+.jsonButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+/* 加筆・保存のまとまり */
+.block {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(40, 34, 28, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.panel .editToggle {
+  padding: 8px;
+  font-size: 13px;
+  letter-spacing: 0.15em;
+}
+
+.panel .editToggle.editOn,
+.panel .editToggle.editOn:hover {
+  background: #a33a2a;
+  border-color: #a33a2a;
+  color: #faf7f0;
+}
+
+.toolSwitch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.panel .toolSwitch .toolOn,
+.panel .toolSwitch .toolOn:hover {
+  background: #24201c;
+  border-color: #24201c;
+  color: #faf7f0;
+}
+
+.slider {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  color: #6b6258;
+}
+
+.slider b {
+  float: right;
+  font-weight: normal;
+  font-family: ui-monospace, Menlo, monospace;
+  color: #24201c;
+}
+
+.slider input {
+  width: 100%;
+  accent-color: #24201c;
+}
+
+.nameInput {
+  padding: 6px 8px;
+  border: 1px solid rgba(40, 34, 28, 0.22);
+  border-radius: 6px;
+  background: #fff;
+  color: #24201c;
+  font: inherit;
+  font-size: 14px;
+}
+
+.saveRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.panel .saveRow .primary {
+  margin-top: 0;
+  padding: 8px 16px;
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+}
+
+.status {
+  color: #6b6258;
+  font-size: 12px;
+}
+
+/* 加筆中の紙 */
+.drawable {
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.drawable.erasing {
+  cursor: none;
+}
+
+.eraserCursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.eraserCursor span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(40, 34, 28, 0.55);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+.eraserCursor .eraserInner {
+  border: 1px dashed rgba(40, 34, 28, 0.4);
+  box-shadow: none;
+}
+
+/* 添付（画像・曲） */
+.attach {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px dashed rgba(40, 34, 28, 0.25);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.attachOver {
+  border-color: #a33a2a;
+  background: rgba(163, 58, 42, 0.06);
+}
+
+.attachHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #6b6258;
+}
+
+.attachHint {
+  margin: 0;
+  color: #9a9086;
+  font-size: 11px;
+}
+
+.attachError {
+  margin: 0;
+  color: #7a2a1e;
+  font-size: 11px;
+}
+
+.thumbs {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.thumbs li {
+  position: relative;
+}
+
+.thumbs img {
+  display: block;
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid rgba(40, 34, 28, 0.15);
+}
+
+.panel .thumbs button,
+.panel .musicHead button {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.musicCard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(36, 32, 28, 0.05);
+  font-size: 12px;
+}
+
+.musicHead {
+  position: relative;
+  padding-right: 18px;
+}
+
+.musicName {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.musicMeta {
+  margin: 0;
+  color: #6b6258;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+
+.bpm {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #6b6258;
+}
+
+.bpm input {
+  width: 64px;
+  padding: 2px 4px;
+  border: 1px solid rgba(40, 34, 28, 0.22);
+  border-radius: 4px;
+  font: inherit;
+  font-family: ui-monospace, Menlo, monospace;
+}
+
+.panel .bpm button {
+  padding: 1px 6px;
+  font-size: 11px;
+}
+
+.check {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  color: #6b6258;
+  font-size: 11px;
+}
+
+.check input {
+  margin-top: 2px;
+  accent-color: #24201c;
+}
+
+.panel .tapToPlay {
+  margin-top: 8px;
+  padding: 8px;
+  width: 100%;
+  background: #a33a2a;
+  border-color: #a33a2a;
+  color: #faf7f0;
+  letter-spacing: 0.1em;
+}
+
+/* 紙の下の操作の帯 */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  max-width: 100%;
+  padding: 6px 8px 6px 14px;
+  border: 1px solid rgba(40, 34, 28, 0.12);
+  border-radius: 10px;
+  background: rgba(250, 247, 240, 0.92);
+  box-shadow: 0 4px 18px rgba(40, 34, 28, 0.08);
+  font-size: 12px;
+}
+
+.toolbarStatus {
+  margin-right: auto;
+  padding-right: 12px;
+  color: #6b6258;
+  white-space: nowrap;
+}
+
+.toolbar button {
+  padding: 6px 12px;
+  border: 1px solid rgba(40, 34, 28, 0.22);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.7);
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.toolbar button:hover:not(:disabled) {
+  background: #fff;
+}
+
+.toolbar button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.toolbar .toolbarPrimary {
+  padding: 6px 16px;
+  background: #24201c;
+  border-color: #24201c;
+  color: #faf7f0;
+  letter-spacing: 0.1em;
+}
+
+.toolbar .toolbarPrimary:hover:not(:disabled) {
+  background: #000;
+}
+
+.toolbar .toolbarEditOn,
+.toolbar .toolbarEditOn:hover {
+  background: #a33a2a;
+  border-color: #a33a2a;
+  color: #faf7f0;
+}
+
+.toolbarSep {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background: rgba(40, 34, 28, 0.15);
+}
+
+.toolbarTools {
+  display: inline-flex;
+}
+
+.toolbarTools button:first-child {
+  border-radius: 6px 0 0 6px;
+}
+
+.toolbarTools button:last-child {
+  border-radius: 0 6px 6px 0;
+  border-left: 0;
+}
+
+.toolbar .toolbarTools .toolbarToolOn,
+.toolbar .toolbarTools .toolbarToolOn:hover {
+  background: #24201c;
+  border-color: #24201c;
+  color: #faf7f0;
+}
+
+/* AI が考えている間の案内と中止ボタン */
+.thinking {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted, #7a7266);
+}
+
+.thinking button {
+  flex: none;
+  padding: 4px 12px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}

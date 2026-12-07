@@ -10,7 +10,7 @@ import {
   stillnessOf,
   type BrushInput,
   type PresenceState,
-} from "./InkJazzInstallation";
+} from "./dynamics";
 
 const run = (s: PresenceState, seconds: number, motionPerFrame = 0, dt = 1 / 60) => {
   let state = s;
